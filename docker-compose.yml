@@ -1,0 +1,16 @@
+services:
+  backend:
+    build:
+      context: ./apps/backend
+    ports:
+      - '3000:3000'
+    environment:
+      PORT: 3000
+
+  frontend:
+    build:
+      context: ./apps/frontend
+    ports:
+      - '80:80'
+    depends_on:
+      - backend
